@@ -151,7 +151,7 @@
                                     />
 
                                     <m:Label
-                                        text="{i18n>}"
+                                        text="{i18n>AprAmt}"
                                         design="Bold"
                                     />
                                     <m:Input

@@ -14,24 +14,24 @@ sap.ui.define([
 			this._bDescendingSort = false;
 			this.oRouter = this.getOwnerComponent().getRouter();
 		},
-		onBeforeExport: function(oEvent){
+		onBeforeExport: function (oEvent) {
 			var mExcelSettings = oEvent.getParameter("exportSettings");
-			
+
 			if (mExcelSettings.url) {
 				return;
 			}
 		},
-		onNavigationPressed: function(oEvent){
+		onNavigationPressed: function (oEvent) {
 			var ReqNo = oEvent.getSource().getBindingContext().getObject().ReqNo;
 			this.getOwnerComponent().getHelper().then(function (oHelper) {
 				var oNextUIState = oHelper.getNextUIState(1);
 				this.oRouter.navTo("Detail", {
 					layout: oNextUIState.layout,
-					ReqNo:  ReqNo
+					ReqNo: ReqNo
 				});
 			}.bind(this));
 		},
-		onCreateCertificatePressed: function(oEvent){
+		onCreateCertificatePressed: function (oEvent) {
 			this.getOwnerComponent().getModel("layoutModel").setProperty("/IsAppBusy", true);
 			this.getOwnerComponent().getHelper().then(function (oHelper) {
 				var oNextUIState = oHelper.getNextUIState(1);
@@ -40,7 +40,7 @@ sap.ui.define([
 				});
 			}.bind(this));
 		}
-		
-		
+
+
 	});
 });

@@ -91,7 +91,10 @@
             </FlexBox>
         </uxap:headerContent>
         <uxap:sections>
-            <uxap:ObjectPageSection title="Certificate Details" titleLevel="H2" >
+            <uxap:ObjectPageSection
+                title="{i18n>Certificate_Details}"
+                titleLevel="H2"
+            >
                 <uxap:subSections>
                     <uxap:ObjectPageSubSection class="sapUiTinyMargin">
                         <uxap:blocks>
@@ -130,7 +133,7 @@
                                             />
                                         </items>
                                     </Select>
-                                    <Label text="{i18n>/VendorId}" />
+                                    <Label text="{i18n>VendorId}" />
                                     <Select
                                         items="{/VendorSet}"
                                         selectedKey="{oEmployeeModel>/VendorId}"
@@ -144,23 +147,17 @@
                                         </items>
                                     </Select>
 
-                                    <Label
-                                        text="{i18n>/CertAttainDt}"
-                                    />
+                                    <Label text="{i18n>CertAttainDt}" />
                                     <DatePicker
                                         value="{path:'oEmployeeModel>/CertAttainDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
                                     />
-                                    <Label
-                                        text="{i18n>/CertValidDt}"
-                                    />
+                                    <Label text="{i18n>CertValidDt}" />
                                     <DatePicker
                                         value="{path: 'oEmployeeModel>/CertValidDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
                                     />
 
                                     <core:Title />
-                                    <Label
-                                        text="{i18n>/ReqAmt}"
-                                    />
+                                    <Label text="{i18n>ReqAmt}" />
                                     <Input
                                         value="{path:'oEmployeeModel>/ReqAmt'}"
                                         maxLength="{= Number(${/#Request/ReqAmt/@maxLength})}"
@@ -179,14 +176,14 @@
                             </form:SimpleForm>
                         </uxap:blocks>
                     </uxap:ObjectPageSubSection>
-                    
                 </uxap:subSections>
             </uxap:ObjectPageSection>
-            <uxap:ObjectPageSection title="{i18n>Attachment}" titleLevel="H2">
+            <uxap:ObjectPageSection
+                title="{i18n>Attachment}"
+                titleLevel="H2"
+            >
                 <uxap:subSections>
-                    <uxap:ObjectPageSubSection
-                        class="sapUiTinyMargin"
-                    >
+                    <uxap:ObjectPageSubSection class="sapUiTinyMargin">
                         <uxap:blocks>
                             <Table
                                 items="{oEmployeeAttachment>/toItems}"

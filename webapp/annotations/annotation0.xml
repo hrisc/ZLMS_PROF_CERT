@@ -9,34 +9,41 @@
         <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
     </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/sap/ZLMS_EXT_COURSE_SRV/$metadata">
-        <edmx:Include Namespace="ZLMS_EXT_COURSE_SRV" Alias="SAP"/>
+        <edmx:Include Namespace="ZLMS_EXT_COURSE_SRV" Alias="NTTDATA"/>
     </edmx:Reference>
     <edmx:DataServices>
         <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local1">
             
-            <Annotations Target="SAP.Report">
+            <Annotations Target="NTTDATA.Report">
                 <Annotation Term="UI.LineItem" >
                     <Collection>
                             <Record Type="UI.DataField">
                                 <PropertyValue Property="Value" Path="ReqNo"/>
+                                <PropertyValue Property="Label" String="{i18n>ReqNo}"/>
                             </Record>
                             <Record Type="UI.DataField">
                                 <PropertyValue Property="Value" Path="Pernr"/>
+                                <PropertyValue Property="Label" String="{i18n>Pernr}"/>
                             </Record>
                             <Record Type="UI.DataField">
                                 <PropertyValue Property="Value" Path="CertTxt"/>
+                                <PropertyValue Property="Label" String="{i18n>Certificate}"/>
                             </Record>
                             <Record Type="UI.DataField">
                                 <PropertyValue Property="Value"  Path="CertAttainDt" />
+                                <PropertyValue Property="Label" String="{i18n>CertAttainDt}"/>
                             </Record>
                             <Record Type="UI.DataField">
                                 <PropertyValue Property="Value" Path="CertValidDt"/>
+                                <PropertyValue Property="Label" String="{i18n>CertValidDt}"/>
                             </Record>
                             <Record Type="UI.DataField">
                                 <PropertyValue Property="Value" Path="VendorTxt"/>
+                                <PropertyValue Property="Label" String="{i18n>VendorTxt}"/>
                             </Record>
                             <Record Type="UI.DataField" >
-                                <PropertyValue Property="Value" Path="ReqStatTxt" />                                
+                                <PropertyValue Property="Value" Path="ReqStatTxt" />           
+                                <PropertyValue Property="Label" String="{i18n>ReqStatTxt}"/>                     
                             </Record>                            
                             <Record Type="UI.DataField">
                                 <PropertyValue Property="Value" Path="ReqAmt"/>
@@ -44,10 +51,6 @@
                             <Record Type="UI.DataField">
                                 <PropertyValue Property="Value" Path="AprAmt"/>
                             </Record>
-                            <Record Type="UI.DataFieldForAnnotation">
-                                <PropertyValue Property="Target" AnnotationPath=""/>
-                            </Record>
-
                     </Collection>
                 </Annotation>
             </Annotations>
