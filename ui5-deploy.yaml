@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: com.adlsa.lms.certificate.report
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          url: http://vhcvlgwdci.sap.mawar:8000/
+          client: "200"
+        app:
+          name: ZLMS_PROF_CERT
+          description: LMS Professonal Cerificate Application
+          package: ZFIORI_DEV
+          transport: GWDK930500
+        credentials:
+          username: env:XYZ_USER
+          password: env:XYZ_PASSWORD
+        exclude:
+          - /test/

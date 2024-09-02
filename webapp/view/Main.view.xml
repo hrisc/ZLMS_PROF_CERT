@@ -1,0 +1,108 @@
+<mvc:View
+    controllerName="com.adlsa.lms.certificate.report.Controller.Main"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:mvc="sap.ui.core.mvc"
+>
+    <f:DynamicPage
+        id="dynamicPageId"
+        toggleHeaderOnTitleClick="false"
+    >
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Professional Certificate" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <VBox fitContainer="true">
+                <smartTable:SmartTable
+                    id="LineItemsSmartTable"
+                    entitySet="ReportSet"
+                    smartFilterId="smartFilterBar"
+                    tableType="Table"
+                    demandPopin="true"
+                    useExportToExcel="true"
+                    beforeExport="onBeforeExport"
+                    useVariantManagement="false"
+                    useTablePersonalisation="true"
+                    header="Line Items"
+                    showRowCount="true"
+                    enableAutoBinding="true"
+                    class="sapUiResponsiveContentPadding"
+                >
+				<smartTable:customToolbar>
+					<OverflowToolbar design="Transparent">
+						<ToolbarSpacer />
+						<Button  text="Submit Certificate" icon="sap-icon://add" type="Emphasized" press="onCreateCertificatePressed" textDirection="Inherit" iconFirst="false"  />
+					</OverflowToolbar>
+				</smartTable:customToolbar>
+                    <Table id="_IDGenTable1">
+                        <columns>
+                            <Column
+                                id="CertAttainDt"
+                                hAlign="Begin"
+                            >
+                                <customData>
+                                    <core:CustomData
+                                        key="p13nData"
+                                        value='\{"columnKey": "CertAttainDt", "UTC" : "true", "columnIndex":"2", "type" : "date", "leadingProperty": "CertAttainDt", "sortProperty": "CertAttainDt", "displayBehaviour": "descriptionOnly", "width": "360px"}'
+                                    />
+                                </customData>
+                                <Text  text="{/#ReportSet/CertAttainDt/@sap:label}" />
+                            </Column>
+                            <Column
+                                id="CertValidDt"
+                                hAlign="Begin">
+                                <customData>
+                                    <core:CustomData
+                                        key="p13nData"
+                                        value='\{"columnKey": "CertValidDt", "columnIndex":"3", "leadingProperty": "CertValidDt", "type" : "date", "sortProperty": "CertValidDt", "displayBehaviour": "descriptionOnly", "width": "360px"}'
+                                    />
+                                </customData>
+                                <Text text="{/#ReportSet/CertValidDt/@sap:label}" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem
+                                id="_IDGenColumnListItem1"
+                                type="Inactive"
+                                
+                            >
+							<!-- press="onNavigationPressed" -->
+                                <cells>
+                                    <Text
+                                        id="_IDGenText1"
+                                        text="{path: 'CertAttainDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
+                                    />
+                                    <Text
+                                        id="_IDGenText2"
+                                        text="{path: 'CertValidDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </smartTable:SmartTable>
+            </VBox>
+        </f:content>
+
+        <f:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    type="Accept"
+                    text="Accept"
+                />
+                <Button
+                    type="Reject"
+                    text="Reject"
+                />
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

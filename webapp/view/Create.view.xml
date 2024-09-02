@@ -1,0 +1,258 @@
+<mvc:View
+    controllerName="com.adlsa.lms.certificate.report.Controller.Create"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:u="sap.ui.unified"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+>
+    <uxap:ObjectPageLayout
+        enableLazyLoading="true"
+        useIconTabBar="false"
+        showTitleInHeaderContent="true"
+        class="sapUiTinyMargin"
+        upperCaseAnchorBar="false"
+    >
+        <uxap:headerTitle>
+            <!-- <uxap:ObjectPageHeader objectTitle="Create Professional Certificate"/> -->
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:expandedHeading>
+                    <Title
+                        text="{oEmployeeModel>/Ename}"
+                        wrapping="true"
+                    />
+                </uxap:expandedHeading>
+                <uxap:snappedHeading>
+                    <Title
+                        text="{oEmployeeModel>/Ename}"
+                        wrapping="true"
+                    />
+                </uxap:snappedHeading>
+                <uxap:snappedContent>
+                    <Text text="{oEmployeeModel>/Pernr}" />
+                </uxap:snappedContent>
+                <uxap:expandedContent>
+                    <Text text="{oEmployeeModel>/Pernr}" />
+                </uxap:expandedContent>
+                <uxap:navigationActions>
+                    <OverflowToolbarButton
+                        type="Transparent"
+                        icon="sap-icon://full-screen"
+                        press=".handleFullScreen"
+                        tooltip="Enter Full Screen Mode"
+                        visible="{= ${/actionButtonsInfo/midColumn/fullScreen} !== null }"
+                    />
+                    <OverflowToolbarButton
+                        type="Transparent"
+                        icon="sap-icon://exit-full-screen"
+                        press=".handleExitFullScreen"
+                        tooltip="Exit Full Screen Mode"
+                        visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"
+                    />
+                    <OverflowToolbarButton
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        press=".handleClose"
+                        tooltip="Close column"
+                        visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"
+                    />
+                </uxap:navigationActions>
+                <uxap:actions>
+                    <Button
+                        icon="sap-icon://paper-plane"
+                        text="{i18n>Submit}"
+                        type="Emphasized"
+                        press="onSubmitData"
+                    />
+                </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+        <uxap:headerContent>
+            <FlexBox
+                wrap="Wrap"
+                fitContainer="true"
+            >
+                <layout:VerticalLayout class="sapUiSmallMarginBeginEnd">
+                    <ObjectAttribute
+                        title="{i18n>QID}"
+                        text="{oEmployeeModel>/Qid}"
+                        active="true"
+                    />
+                    <ObjectAttribute
+                        title="{i18n>HiringDate}"
+                        text="{path:'oEmployeeModel>/HireDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
+                    />
+                </layout:VerticalLayout>
+            </FlexBox>
+        </uxap:headerContent>
+        <uxap:sections>
+            <uxap:ObjectPageSection title="Certificate Details" titleLevel="H2" >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection class="sapUiTinyMargin">
+                        <uxap:blocks>
+                            <form:SimpleForm
+                                id="certificateSimpleFormId"
+                                title="{i18n>Title1}"
+                                editable="true"
+                                layout="ResponsiveGridLayout"
+                                labelSpanXL="6"
+                                labelSpanL="6"
+                                labelSpanM="12"
+                                labelSpanS="12"
+                                adjustLabelSpan="false"
+                                emptySpanXL="0"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                emptySpanS="0"
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="2"
+                                singleContainerFullSize="false"
+                                class="sapUiTinyMargin"
+                            >
+                                <form:content>
+                                    <core:Title />
+                                    <Label text="{i18n>CertId}" />
+                                    <Select
+                                        items="{/CertificateSet}"
+                                        selectedKey="{oEmployeeModel>/CertId}"
+                                        forceSelection="false"
+                                    >
+                                        <items>
+                                            <core:ListItem
+                                                key="{CertId}"
+                                                text="{CertTxt}"
+                                            />
+                                        </items>
+                                    </Select>
+                                    <Label text="{i18n>/VendorId}" />
+                                    <Select
+                                        items="{/VendorSet}"
+                                        selectedKey="{oEmployeeModel>/VendorId}"
+                                        forceSelection="false"
+                                    >
+                                        <items>
+                                            <core:ListItem
+                                                key="{VendorId}"
+                                                text="{VendorTxt}"
+                                            />
+                                        </items>
+                                    </Select>
+
+                                    <Label
+                                        text="{i18n>/CertAttainDt}"
+                                    />
+                                    <DatePicker
+                                        value="{path:'oEmployeeModel>/CertAttainDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
+                                    />
+                                    <Label
+                                        text="{i18n>/CertValidDt}"
+                                    />
+                                    <DatePicker
+                                        value="{path: 'oEmployeeModel>/CertValidDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
+                                    />
+
+                                    <core:Title />
+                                    <Label
+                                        text="{i18n>/ReqAmt}"
+                                    />
+                                    <Input
+                                        value="{path:'oEmployeeModel>/ReqAmt'}"
+                                        maxLength="{= Number(${/#Request/ReqAmt/@maxLength})}"
+                                        type="Number"
+                                    />
+                                    <Label text="{i18n>ValueText}" />
+                                    <Text text="{oEmployeeModel>/ValueText}" />
+                                    <Label
+                                        text="{i18n>Terms}"
+                                        design="Bold"
+                                    />
+                                    <CheckBox
+                                        selected="{oEmployeeModel>/Terms}"
+                                    />
+                                </form:content>
+                            </form:SimpleForm>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                    
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <uxap:ObjectPageSection title="{i18n>Attachment}" titleLevel="H2">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        class="sapUiTinyMargin"
+                    >
+                        <uxap:blocks>
+                            <Table
+                                items="{oEmployeeAttachment>/toItems}"
+                                class="sapUiTinyMargin"
+                            >
+                                <headerToolbar>
+                                    <OverflowToolbar>
+                                        <Title
+                                            text="{i18n>ADD_CERTIFICATE}"
+                                            level="H2"
+                                        />
+                                        <ToolbarSpacer />
+                                        <Button
+                                            text="{i18n>Add_Attachment}"
+                                            icon="sap-icon://add"
+                                            press="onAttachmentAdded"
+                                        />
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column>
+                                        <Label text="{i18n>Attachment_Type}" />
+                                    </Column>
+
+                                    <Column>
+                                        <Label text="{i18n>Upload}" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Select
+                                                items="{path: '/AttachTypeSet' , templateShareable: false}"
+                                                showSecondaryValues="true"
+                                                selectedKey="{oEmployeeAttachment>FileType}"
+                                                forceSelection="false"
+                                                change="onAttachmentTypeSelected"
+                                                wrapItemsText="true"
+                                                width="100%"
+                                            >
+                                                <items>
+                                                    <core:ListItem
+                                                        key="{DomvalueL}"
+                                                        text="{Ddtext}"
+                                                    />
+                                                </items>
+                                            </Select>
+                                            <u:FileUploader
+                                                useMultipart="false"
+                                                change="onUploadFileChanged"
+                                                multiple="true"
+                                                uploadComplete="onComplete"
+                                                class="uploader"
+                                                typeMissmatch="handleTypeMissmatch"
+                                                iconOnly="true"
+                                                icon="sap-icon://add"
+                                                width="100%"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+</mvc:View>

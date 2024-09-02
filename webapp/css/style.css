@@ -1,0 +1,8 @@
+/* Enter your custom styles here */
+
+div[id*='certificateSimpleFormId'] div h5 {   
+    display: none !important;
+}
+div[id*='LMSCertificateFormID'] div h5 {   
+    display: none !important;
+}
