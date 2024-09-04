@@ -96,7 +96,7 @@
                 titleLevel="H2"
             >
                 <uxap:subSections>
-                    <uxap:ObjectPageSubSection class="sapUiTinyMargin">
+                    <uxap:ObjectPageSubSection class="sapUiTinyMargin" >
                         <uxap:blocks>
                             <form:SimpleForm
                                 id="certificateSimpleFormId"
@@ -124,7 +124,7 @@
                                     <Select
                                         items="{/CertificateSet}"
                                         selectedKey="{oEmployeeModel>/CertId}"
-                                        forceSelection="false"
+                                        forceSelection="false"  change="onCertificateSelected"
                                     >
                                         <items>
                                             <core:ListItem
@@ -135,6 +135,7 @@
                                     </Select>
                                     <Label text="{i18n>VendorId}" />
                                     <Select
+                                        id="vendorSelectId"
                                         items="{/VendorSet}"
                                         selectedKey="{oEmployeeModel>/VendorId}"
                                         forceSelection="false"

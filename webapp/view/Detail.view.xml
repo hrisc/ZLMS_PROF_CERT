@@ -59,7 +59,7 @@
             </m:FlexBox>
         </headerContent>
         <sections>
-            <ObjectPageSection title="{I18N>Certificate_Details}">
+            <ObjectPageSection title="{i18n>Certificate_Details}" titleLevel="H2">
                 <subSections>
                     <ObjectPageSubSection>
                         <blocks>
@@ -81,40 +81,17 @@
                             >
                                 <form:content>
                                     <core:Title />
-                                    <m:Label
-                                        text="{i18n>VendorId}"
-                                        design="Bold"
-                                    />
-                                    <m:Select
-                                        editable="false"
-                                        items="{/VendorSet}"
-                                        selectedKey="{CertId}"
-                                        forceSelection="false"
-                                    >
-                                        <m:items>
-                                            <core:ListItem
-                                                key="{VendorId}"
-                                                text="{VendorTxt}"
-                                            />
-                                        </m:items>
-                                    </m:Select>
+                                    
                                     <m:Label
                                         text="{i18n>CertId}"
                                         design="Bold"
                                     />
-                                    <m:Select
-                                        editable="false"
-                                        items="{/CertificateSet}"
-                                        selectedKey="{VendorId}"
-                                        forceSelection="false"
-                                    >
-                                        <m:items>
-                                            <core:ListItem
-                                                key="{CertId}"
-                                                text="{CertTxt}"
-                                            />
-                                        </m:items>
-                                    </m:Select>
+                                    <m:Input value="{CertTxt}" editable="false"/>
+                                    <m:Label
+                                        text="{i18n>VendorId}"
+                                        design="Bold"
+                                    />
+                                    <m:Input value="{VendorTxt}" editable="false"/>
                                     <m:Label
                                         text="{i18n>CertAttainDt}"
                                         design="Bold"

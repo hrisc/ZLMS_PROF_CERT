@@ -115,6 +115,9 @@ sap.ui.define([
 			this.getView().getModel("oEmployeeAttachment").setProperty("/toItems/" + oEvent.getSource().getSelectedIndex() + "/FileTypeT", oEvent.getParameters().selectedItem.getBindingContext().getObject().Ddtext);
 
 		},
+		onCertificateSelected: function(oEvent){
+			this.getView().byId("vendorSelectId").getBinding("items").filter(new Filter("CertId", FilterOperator.EQ, this.getView().getModel("oEmployeeModel").getProperty("/CertId")));
+		},
 		onSubmitData: function (oEvent) {
 			this.getOwnerComponent().getModel("layoutModel").setProperty("/IsAppBusy", true);
 			var oEntry = {};
