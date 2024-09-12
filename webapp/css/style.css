@@ -6,3 +6,8 @@ div[id*='certificateSimpleFormId'] div h5 {
 div[id*='LMSCertificateFormID'] div h5 {   
     display: none !important;
 }
+
+.custom-text-large {
+    display: inline-block;
+   font-weight: bold !important;
+  }

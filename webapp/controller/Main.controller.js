@@ -13,6 +13,7 @@ sap.ui.define([
 			this.oView = this.getView();
 			this._bDescendingSort = false;
 			this.oRouter = this.getOwnerComponent().getRouter();
+			this.oRouter.getRoute("Main").attachPatternMatched(this._onMainPageNavigation, this);
 		},
 		onBeforeExport: function (oEvent) {
 			var mExcelSettings = oEvent.getParameter("exportSettings");
@@ -20,6 +21,9 @@ sap.ui.define([
 			if (mExcelSettings.url) {
 				return;
 			}
+		},
+		_onMainPageNavigation: function(oEvent){
+			this.getView().byId("LineItemsSmartTable").rebindTable(true);
 		},
 		onNavigationPressed: function (oEvent) {
 			var ReqNo = oEvent.getSource().getBindingContext().getObject().ReqNo;

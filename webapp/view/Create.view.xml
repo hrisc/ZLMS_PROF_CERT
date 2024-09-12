@@ -17,6 +17,7 @@
         showTitleInHeaderContent="true"
         class="sapUiTinyMargin"
         upperCaseAnchorBar="false"
+        showFooter="true"
     >
         <uxap:headerTitle>
             <!-- <uxap:ObjectPageHeader objectTitle="Create Professional Certificate"/> -->
@@ -62,14 +63,14 @@
                         visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"
                     />
                 </uxap:navigationActions>
-                <uxap:actions>
+                <!-- <uxap:actions>
                     <Button
                         icon="sap-icon://paper-plane"
                         text="{i18n>Submit}"
                         type="Emphasized"
                         press="onSubmitData"
                     />
-                </uxap:actions>
+                </uxap:actions> -->
             </uxap:ObjectPageDynamicHeaderTitle>
         </uxap:headerTitle>
         <uxap:headerContent>
@@ -96,86 +97,127 @@
                 titleLevel="H2"
             >
                 <uxap:subSections>
-                    <uxap:ObjectPageSubSection class="sapUiTinyMargin" >
+                    <uxap:ObjectPageSubSection class="sapUiTinyMargin">
                         <uxap:blocks>
-                            <form:SimpleForm
-                                id="certificateSimpleFormId"
-                                title="{i18n>Title1}"
-                                editable="true"
-                                layout="ResponsiveGridLayout"
-                                labelSpanXL="6"
-                                labelSpanL="6"
-                                labelSpanM="12"
-                                labelSpanS="12"
-                                adjustLabelSpan="false"
-                                emptySpanXL="0"
-                                emptySpanL="0"
-                                emptySpanM="0"
-                                emptySpanS="0"
-                                columnsXL="2"
-                                columnsL="2"
-                                columnsM="2"
-                                singleContainerFullSize="false"
-                                class="sapUiTinyMargin"
-                            >
-                                <form:content>
-                                    <core:Title />
-                                    <Label text="{i18n>CertId}" />
-                                    <Select
-                                        items="{/CertificateSet}"
-                                        selectedKey="{oEmployeeModel>/CertId}"
-                                        forceSelection="false"  change="onCertificateSelected"
-                                    >
-                                        <items>
-                                            <core:ListItem
-                                                key="{CertId}"
-                                                text="{CertTxt}"
-                                            />
-                                        </items>
-                                    </Select>
-                                    <Label text="{i18n>VendorId}" />
-                                    <Select
-                                        id="vendorSelectId"
-                                        items="{/VendorSet}"
-                                        selectedKey="{oEmployeeModel>/VendorId}"
-                                        forceSelection="false"
-                                    >
-                                        <items>
-                                            <core:ListItem
-                                                key="{VendorId}"
-                                                text="{VendorTxt}"
-                                            />
-                                        </items>
-                                    </Select>
+                            <VBox>
+                                <form:SimpleForm
+                                    id="certificateSimpleFormId"
+                                    title="{i18n>Title1}"
+                                    editable="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanXL="6"
+                                    labelSpanL="6"
+                                    labelSpanM="12"
+                                    labelSpanS="12"
+                                    adjustLabelSpan="false"
+                                    emptySpanXL="0"
+                                    emptySpanL="0"
+                                    emptySpanM="0"
+                                    emptySpanS="0"
+                                    columnsXL="2"
+                                    columnsL="2"
+                                    columnsM="2"
+                                    singleContainerFullSize="false"
+                                    class="sapUiTinyMargin"
+                                >
+                                    <form:content>
+                                        <core:Title />
+                                        <Label text="{i18n>ReqType}" design="Bold" required="true" />
+                                        <Select
+                                            id="reqTypeSelectId"
+                                            items="{/req_typeSet}"
+                                            selectedKey="{oEmployeeModel>/ReqType}"
+                                            forceSelection="false"
+                                        >
+                                            <items>
+                                                <core:ListItem
+                                                    key="{DomvalueL}"
+                                                    text="{Ddtext}"
+                                                />
+                                            </items>
+                                        </Select>
+                                        <Label
+                                            text="{i18n>CertId}"
+                                            required="true" design="Bold"
+                                        />
+                                        <Select
+                                            id="CertSelectId"
+                                            items="{/CertificateSet}"
+                                            selectedKey="{oEmployeeModel>/CertId}"
+                                            forceSelection="false"
+                                            change="onCertificateSelected"
+                                        >
+                                            <items>
+                                                <core:ListItem
+                                                    key="{CertId}"
+                                                    text="{CertTxt}"
+                                                />
+                                            </items>
+                                        </Select>
+                                        <Label
+                                            text="{i18n>VendorId}"
+                                            required="true" design="Bold"
+                                        />
+                                        <Select
+                                            id="vendorSelectId"
+                                            items="{/VendorSet}"
+                                            selectedKey="{oEmployeeModel>/VendorId}"
+                                            forceSelection="false"
+                                        >
+                                            <items>
+                                                <core:ListItem
+                                                    key="{VendorId}"
+                                                    text="{VendorTxt}"
+                                                />
+                                            </items>
+                                        </Select>
 
-                                    <Label text="{i18n>CertAttainDt}" />
-                                    <DatePicker
-                                        value="{path:'oEmployeeModel>/CertAttainDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
-                                    />
-                                    <Label text="{i18n>CertValidDt}" />
-                                    <DatePicker
-                                        value="{path: 'oEmployeeModel>/CertValidDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
-                                    />
+                                        <Label
+                                            text="{i18n>CertAttainDt}"
+                                            required="true" design="Bold"
+                                        />
+                                        <DatePicker
+                                            id="CertAttainDtId"
+                                            navigate="onCalendarNavigate"
+                                            maxDate="{oEmployeeModel>/CertValidDt}"
+                                            value="{path:'oEmployeeModel>/CertAttainDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
+                                        />
+                                        <Label text="{i18n>CertValidDt}" design="Bold"/>
+                                        <DatePicker
+                                            id="CertValidDtId"
+                                            navigate="onCalendarNavigate"
+                                            minDate="{oEmployeeModel>/CertAttainDt}"
+                                            value="{path: 'oEmployeeModel>/CertValidDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
+                                        />
 
-                                    <core:Title />
-                                    <Label text="{i18n>ReqAmt}" />
-                                    <Input
-                                        value="{path:'oEmployeeModel>/ReqAmt'}"
-                                        maxLength="{= Number(${/#Request/ReqAmt/@maxLength})}"
-                                        type="Number"
-                                    />
-                                    <Label text="{i18n>ValueText}" />
-                                    <Text text="{oEmployeeModel>/ValueText}" />
-                                    <Label
+                                        <core:Title />
+                                        <Label
+                                            text="{i18n>ReqAmt}"
+                                            required="true" design="Bold"
+                                        />
+                                        <Input
+                                            id="ReqAmtId"
+                                            value="{path: 'oEmployeeModel>/ReqAmt'}"
+                                            maxLength="{= Number(${/#Request/ReqAmt/@maxLength})}"
+                                            type="Number"
+                                        />
+                                        <Label text="{i18n>ValueText}" design="Bold"/>
+                                        <Text
+                                            text="{oEmployeeModel>/ValueText}"
+                                        />
+                                        <!-- <Label
                                         text="{i18n>Terms}"
                                         design="Bold"
                                     />
                                     <CheckBox
                                         selected="{oEmployeeModel>/Terms}"
-                                    />
-                                </form:content>
-                            </form:SimpleForm>
+                                    /> -->
+                                    </form:content>
+                                </form:SimpleForm>
+                                
+                            </VBox>
                         </uxap:blocks>
+                        <uxap:blocks />
                     </uxap:ObjectPageSubSection>
                 </uxap:subSections>
             </uxap:ObjectPageSection>
@@ -189,6 +231,8 @@
                             <Table
                                 items="{oEmployeeAttachment>/toItems}"
                                 class="sapUiTinyMargin"
+                                delete="onDeleteAttachment"
+                                mode="Delete"
                             >
                                 <headerToolbar>
                                     <OverflowToolbar>
@@ -206,11 +250,11 @@
                                 </headerToolbar>
                                 <columns>
                                     <Column>
-                                        <Label text="{i18n>Attachment_Type}" />
+                                        <Label text="{i18n>Attachment_Type}" design="Bold"/>
                                     </Column>
 
                                     <Column>
-                                        <Label text="{i18n>Upload}" />
+                                        <Label text="{i18n>Upload}" design="Bold"/>
                                     </Column>
                                 </columns>
                                 <items>
@@ -251,6 +295,64 @@
                     </uxap:ObjectPageSubSection>
                 </uxap:subSections>
             </uxap:ObjectPageSection>
+
+            <uxap:ObjectPageSection
+                title="{i18n>Acknowledgement}"
+                titleLevel="H2"
+            >
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection class="sapUiTinyMargin">
+                        <uxap:blocks>
+                            <Panel>
+                                    <headerToolbar>
+                                        <Toolbar>
+                                            <Title
+                                                level="H2"
+                                                text="{i18n>TermAndConditionHeading}"
+                                            />
+                                        </Toolbar>
+                                    </headerToolbar>
+                                    <MessageStrip
+                                        text="{i18n>TermAndConditionText1}"
+                                        showIcon="true"
+                                        class="sapUiTinyMarginBottom"
+                                    />
+                                    <MessageStrip
+                                        text="{i18n>TermAndConditionText2}"
+                                        showIcon="true"
+                                        class="sapUiTinyMarginBottom"
+                                    />
+                                    <MessageStrip
+                                        text="{i18n>TermAndConditionText3}"
+                                        showIcon="true"
+                                        class="sapUiTinyMarginBottom"
+                                    />
+                              
+                                    <FlexBox class="sapUiSmallMarginTop">
+                                        <CheckBox
+                                            id="termsCheckBoxId"
+                                            text="{i18n>TermAndConditionAckText}"
+                                            selected="{oEmployeeModel>/Terms}"
+                                            class="sapThemeBrand"
+                                        />
+                                    </FlexBox>
+                                </Panel>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
         </uxap:sections>
+        <uxap:footer>
+            <OverflowToolbar >
+                <ToolbarSpacer />
+                <Button
+                        icon="sap-icon://paper-plane"
+                        text="{i18n>Submit}"
+                        type="Emphasized"
+                        press="onSubmitData"
+                    />
+            </OverflowToolbar>
+        </uxap:footer>
     </uxap:ObjectPageLayout>
 </mvc:View>

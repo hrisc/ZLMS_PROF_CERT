@@ -23,6 +23,9 @@ sap.ui.define([
 			oMessageManager.registerObject(this.getView(), true);
 
 		},
+		onAfterRendering: function () {
+                this.si18n = this.getView().getModel("i18n").getResourceBundle();
+        },
 		_setViewModel: function () {
 			this.oAttachmentModel = {
 				toItems: []
@@ -65,6 +68,11 @@ sap.ui.define([
 		},
 		_onCreatePageNavigation: function (oEvent) {
 
+		},
+		onDeleteAttachment: function(oEvent){
+			var sIndex = oEvent.getParameter("listItem").getBindingContextPath().substr(-1);
+			this.getView().getModel("oEmployeeAttachment").getData().toItems.splice(sIndex, 1);
+			this.getView().getModel("oEmployeeAttachment").updateBindings();
 		},
 		_setEmployeeDetailModel: function () {
 			// var model = this.getView().getModel("oEmployeeAttachment");
@@ -118,7 +126,129 @@ sap.ui.define([
 		onCertificateSelected: function(oEvent){
 			this.getView().byId("vendorSelectId").getBinding("items").filter(new Filter("CertId", FilterOperator.EQ, this.getView().getModel("oEmployeeModel").getProperty("/CertId")));
 		},
+		_ValidateInputFields: function (oEvent) {
+			try {
+				var that = this;
+				var oView = this.getView();
+				var aInputs = [
+					oView.byId("CertAttainDtId"),
+					oView.byId("CertValidDtId")
+				];
+				var bValidationError = false;
+				jQuery.each(aInputs, function (i, oInput) {
+					if (oInput.getVisible()) {
+						bValidationError = that._validateInput(oInput) || bValidationError;
+					}
+				});
+				return bValidationError;
+			} catch (error) {
+				MessageBox.error(error.toString());
+			}
+		},
+		_validateInput: function (oInput) {
+			var oBinding = oInput.getBinding("value");
+			var sValueState = "None",
+				bValidationError = false,
+				sMessage = "";
+
+			try {
+				if (oInput.getVisible()) {
+					switch (oBinding.getType().sName) {
+						case "Date":
+							if (!oInput.getDateValue()) { throw ""; }
+							break;
+
+						default:
+							oBinding.getType().validateValue(oInput.getValue());
+							break;
+					}
+				}
+			} catch (oException) {
+				sValueState = "Error";
+				bValidationError = true;
+				sMessage = oException.message;
+			}
+
+			oInput.setValueState(sValueState);
+			oInput.setValueStateText(sMessage);
+
+			return bValidationError;
+		},
+		_validateSelectFields: function (oEvent) {
+			try {
+				var that = this;
+				var oView = this.getView();
+				
+					var aInputs = [
+						oView.byId("CertSelectId"),
+						oView.byId("vendorSelectId"),
+						oView.byId("reqTypeSelectId")
+					];
+				var bValidationError = false;
+				jQuery.each(aInputs, function (i, oInput) {
+					if (oInput.getVisible()) {
+						bValidationError = that._validateSelect(oInput) || bValidationError;
+					}
+
+				});
+
+				return bValidationError;
+			} catch (error) {
+				MessageBox.error(error.toString());
+			}
+
+		},
+		/**
+		 * Description placeholder
+		 * 
+		 * @param oSelect {sap.ui.base.Event} - Object of the Selected Field
+		 * 
+		 * @returns
+		 */
+		_validateSelect: function (oSelect) {
+			var oBinding = oSelect.getSelectedKey();
+			var sValueState = "None",
+				bValidationError = false,
+				sMessage = "";
+
+			if (oBinding === '') {
+				oSelect.setValueState("Error");
+				oSelect.setValueStateText("Please select Value");
+				bValidationError = true;
+			} else {
+				oSelect.setValueState("None");
+				oSelect.setValueStateText("");
+				bValidationError = false;
+			}
+			return bValidationError;
+		},
 		onSubmitData: function (oEvent) {
+			if (this._ValidateInputFields(oEvent)) {
+				MessageBox.alert(this.si18n.getText("NoInputValue"));
+				return;
+			}
+			if (this._validateSelectFields(oEvent)) {
+				MessageBox.alert(this.si18n.getText("NoInputValue"));
+				return;
+			}
+			if(!Number(this.getView().byId("ReqAmtId").getValue())){
+				this.getView().byId("ReqAmtId").setValueState("Error")
+				MessageBox.alert(this.si18n.getText("NoInputValue"));
+				return;
+			}else{
+				this.getView().byId("ReqAmtId").setValueState("None")
+			}
+			if(!this.getView().byId("termsCheckBoxId").getSelected()){
+				this.getView().byId("termsCheckBoxId").setValueState("Error")
+				MessageBox.alert(this.si18n.getText("ACK_NOT_SELECTED"));
+				return;
+			}else{
+				this.getView().byId("termsCheckBoxId").setValueState("None")
+			}
+			if(!this.getView().getModel("oEmployeeAttachment").getData().toItems.length){
+				MessageBox.alert(this.si18n.getText("ATTACHCMENT_MANDATORY"));
+				return;
+			}
 			this.getOwnerComponent().getModel("layoutModel").setProperty("/IsAppBusy", true);
 			var oEntry = {};
 			oEntry = this.getView().getModel("oEmployeeModel").getData();
@@ -136,6 +266,9 @@ sap.ui.define([
 				error: this._handleError.bind(this)
 			})
 
+		},
+		onCalendarNavigate: function(oEvent) {
+			oEvent.getSource()._oCalendar.setNonWorkingDays([5, 6]);
 		},
 		_handleError: function (oError) {
 			// this.getView().getModel("detailView").setProperty("/busy", false);

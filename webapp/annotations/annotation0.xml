@@ -51,6 +51,7 @@
                             <Record Type="UI.DataField">
                                 <PropertyValue Property="Value" Path="AprAmt"/>
                             </Record>
+                            
                     </Collection>
                 </Annotation>
             </Annotations>

@@ -81,7 +81,12 @@
                             >
                                 <form:content>
                                     <core:Title />
-                                    
+                                    <m:Label
+                                        text="{i18n>ReqType}"
+                                        design="Bold"
+                                    />
+                                    <m:Input value="{ReqType}" editable="false"/>
+
                                     <m:Label
                                         text="{i18n>CertId}"
                                         design="Bold"
