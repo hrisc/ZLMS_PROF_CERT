@@ -93,6 +93,12 @@
                                     />
                                     <m:Input value="{CertTxt}" editable="false"/>
                                     <m:Label
+                                            text="{i18n>CertNumber}"
+                                            required="true" design="Bold"
+                                        />
+                                    <m:Input value="{CertId}" editable="false"/>
+                                        
+                                    <m:Label
                                         text="{i18n>VendorId}"
                                         design="Bold"
                                     />
@@ -123,14 +129,14 @@
                                         value="{path:'ReqAmt'}"
                                         editable="false"
                                     />
-                                    <m:Label
+                                    <!-- <m:Label
                                         text="{i18n>ValueText}"
                                         design="Bold"
                                     />
                                     <m:Input
                                         value="{ValueText}"
                                         editable="false"
-                                    />
+                                    /> -->
 
                                     <m:Label
                                         text="{i18n>AprAmt}"
@@ -142,14 +148,14 @@
                                         type="Number"
                                         change="onSubmitChanges"
                                     />
-                                    <m:Label
+                                    <!-- <m:Label
                                         text="{i18n>Terms}"
                                         design="Bold"
                                     />
                                     <m:CheckBox
                                         editable="false"
                                         selected="{Terms}"
-                                    />
+                                    /> -->
                                 </form:content>
                             </form:SimpleForm>
                         </blocks>

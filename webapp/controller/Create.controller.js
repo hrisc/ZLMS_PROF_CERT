@@ -124,6 +124,7 @@ sap.ui.define([
 
 		},
 		onCertificateSelected: function(oEvent){
+			this.getView().byId("vendorSelectId").clearSelection();
 			this.getView().byId("vendorSelectId").getBinding("items").filter(new Filter("CertId", FilterOperator.EQ, this.getView().getModel("oEmployeeModel").getProperty("/CertId")));
 		},
 		_ValidateInputFields: function (oEvent) {

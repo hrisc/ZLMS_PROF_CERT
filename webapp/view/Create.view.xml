@@ -155,6 +155,11 @@
                                             </items>
                                         </Select>
                                         <Label
+                                            text="{i18n>CertNumber}"
+                                            required="true" design="Bold"
+                                        />
+                                        <Input value="{oEmployeeModel>/CertId}" editable="false"/>
+                                        <Label
                                             text="{i18n>VendorId}"
                                             required="true" design="Bold"
                                         />
@@ -201,10 +206,10 @@
                                             maxLength="{= Number(${/#Request/ReqAmt/@maxLength})}"
                                             type="Number"
                                         />
-                                        <Label text="{i18n>ValueText}" design="Bold"/>
+                                        <!-- <Label text="{i18n>ValueText}" design="Bold"/>
                                         <Text
                                             text="{oEmployeeModel>/ValueText}"
-                                        />
+                                        /> -->
                                         <!-- <Label
                                         text="{i18n>Terms}"
                                         design="Bold"
