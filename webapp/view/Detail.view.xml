@@ -147,6 +147,7 @@
                                         maxLength="14"
                                         type="Number"
                                         change="onSubmitChanges"
+                                        editable="{= ${CurrLevel} === '00' ? true : false}"
                                     />
                                     <!-- <m:Label
                                         text="{i18n>Terms}"
