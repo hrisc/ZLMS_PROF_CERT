@@ -62,7 +62,8 @@ sap.ui.define([
 		_setDetailView: function () {
 			return new JSONModel({
 				busy: false,
-				allLocationColumnVisible: true
+				allLocationColumnVisible: true,
+				HasValidity:""
 
 			});
 		},
@@ -134,6 +135,7 @@ sap.ui.define([
 				var aInputs = [
 					oView.byId("CertAttainDtId"),
 					oView.byId("CertValidDtId")
+					
 				];
 				var bValidationError = false;
 				jQuery.each(aInputs, function (i, oInput) {
@@ -183,7 +185,8 @@ sap.ui.define([
 					var aInputs = [
 						oView.byId("CertSelectId"),
 						oView.byId("vendorSelectId"),
-						oView.byId("reqTypeSelectId")
+						oView.byId("reqTypeSelectId"),
+						oView.byId("hasValidityId")
 					];
 				var bValidationError = false;
 				jQuery.each(aInputs, function (i, oInput) {
@@ -223,18 +226,23 @@ sap.ui.define([
 			}
 			return bValidationError;
 		},
+		onHasValidityChanges: function(oEvent){
+			if(oEvent.getParameter("selectedItem").getKey() === "0"){
+				this.getView().getModel("oEmployeeModel").setProperty("/CertValidDt", null);
+			}	
+		},
 		onSubmitData: function (oEvent) {
 			if (this._ValidateInputFields(oEvent)) {
-				MessageBox.alert(this.si18n.getText("NoInputValue"));
+				MessageBox.warning(this.si18n.getText("NoInputValue"));
 				return;
 			}
 			if (this._validateSelectFields(oEvent)) {
-				MessageBox.alert(this.si18n.getText("NoInputValue"));
+				MessageBox.warning(this.si18n.getText("NoInputValue"));
 				return;
 			}
 			if(!Number(this.getView().byId("ReqAmtId").getValue())){
 				this.getView().byId("ReqAmtId").setValueState("Error")
-				MessageBox.alert(this.si18n.getText("NoInputValue"));
+				MessageBox.warning(this.si18n.getText("NoInputValue"));
 				return;
 			}else{
 				this.getView().byId("ReqAmtId").setValueState("None")
@@ -255,10 +263,11 @@ sap.ui.define([
 			oEntry = this.getView().getModel("oEmployeeModel").getData();
 			oEntry.ReqAttachSet = this.getView().getModel("oEmployeeAttachment").getData().toItems;
 			delete oEntry.__metadata;
+			oEntry.HasValidity = this.getView().getModel("detailView").getData().HasValidity === "1" ? true : false
 			this.getView().getModel().create("/RequestSet", oEntry, {
 				success: function (oResponse) {
 					this.getOwnerComponent().getModel("layoutModel").setProperty("/IsAppBusy", false);
-					MessageBox.success("Submited Successfully", {
+					MessageBox.success(this.si18n.getText("SUCCESS_MSG"), {
 						onClose: function () {
 							this.oRouter.navTo("Main");
 						}.bind(this)

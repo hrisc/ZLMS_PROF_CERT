@@ -158,7 +158,7 @@
                                             text="{i18n>CertNumber}"
                                             required="true" design="Bold"
                                         />
-                                        <Input value="{oEmployeeModel>/CertId}" editable="false"/>
+                                        <Input value="{oEmployeeModel>/CertId}" editable="false" textDirection="LTR"/>
                                         <Label
                                             text="{i18n>VendorId}"
                                             required="true" design="Bold"
@@ -177,6 +177,9 @@
                                             </items>
                                         </Select>
 
+                                        
+
+                                        <core:Title />
                                         <Label
                                             text="{i18n>CertAttainDt}"
                                             required="true" design="Bold"
@@ -187,15 +190,7 @@
                                             maxDate="{oEmployeeModel>/CertValidDt}"
                                             value="{path:'oEmployeeModel>/CertAttainDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
                                         />
-                                        <Label text="{i18n>CertValidDt}" design="Bold"/>
-                                        <DatePicker
-                                            id="CertValidDtId"
-                                            navigate="onCalendarNavigate"
-                                            minDate="{oEmployeeModel>/CertAttainDt}"
-                                            value="{path: 'oEmployeeModel>/CertValidDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
-                                        />
-
-                                        <core:Title />
+                                        
                                         <Label
                                             text="{i18n>ReqAmt}"
                                             required="true" design="Bold"
@@ -205,6 +200,27 @@
                                             value="{path: 'oEmployeeModel>/ReqAmt'}"
                                             maxLength="{= Number(${/#Request/ReqAmt/@maxLength})}"
                                             type="Number"
+                                        />
+
+                                        <Label text="{i18n>CERTIFICATE_VALIDITY}" design="Bold" required="true"/>
+                                        <Select id="hasValidityId" forceSelection="false" 
+                                            change="onHasValidityChanges"
+                                        selectedKey="{detailView>/HasValidity}" >
+                                            <items>
+                                            <core:ListItem key="0" text="{i18n>NO}" />
+                                            </items>
+                                            <items>
+                                            <core:ListItem key="1" text="{i18n>YES}" />
+                                            </items>                                            
+                                        </Select>
+
+                                        <Label text="{i18n>CertValidDt}" required="true" design="Bold" visible="{= ${detailView>/HasValidity} === '1'}"/>
+                                        <DatePicker
+                                            id="CertValidDtId"
+                                            navigate="onCalendarNavigate"
+                                            minDate="{oEmployeeModel>/CertAttainDt}"
+                                            visible="{= ${detailView>/HasValidity} === '1'}"
+                                            value="{path: 'oEmployeeModel>/CertValidDt' , type : 'sap.ui.model.type.Date', formatOptions : { pattern: 'dd.MM.yyyy', strictParsing: false , UTC: true }}"
                                         />
                                         <!-- <Label text="{i18n>ValueText}" design="Bold"/>
                                         <Text
@@ -241,31 +257,32 @@
                             >
                                 <headerToolbar>
                                     <OverflowToolbar>
-                                        <Title
+                                        <!-- <Title
                                             text="{i18n>ADD_CERTIFICATE}"
                                             level="H2"
-                                        />
+                                        /> -->
                                         <ToolbarSpacer />
                                         <Button
                                             text="{i18n>Add_Attachment}"
                                             icon="sap-icon://add"
+                                            type="Emphasized"
                                             press="onAttachmentAdded"
                                         />
                                     </OverflowToolbar>
                                 </headerToolbar>
                                 <columns>
-                                    <Column>
-                                        <Label text="{i18n>Attachment_Type}" design="Bold"/>
+                                    <Column >
+                                        <Label  text="{i18n>Attachment_Type}" design="Bold"/>
                                     </Column>
 
-                                    <Column>
+                                    <Column >
                                         <Label text="{i18n>Upload}" design="Bold"/>
                                     </Column>
                                 </columns>
                                 <items>
                                     <ColumnListItem>
                                         <cells>
-                                            <Select
+                                            <Select 
                                                 items="{path: '/AttachTypeSet' , templateShareable: false}"
                                                 showSecondaryValues="true"
                                                 selectedKey="{oEmployeeAttachment>FileType}"
@@ -281,12 +298,11 @@
                                                     />
                                                 </items>
                                             </Select>
-                                            <u:FileUploader
+                                            <u:FileUploader 
                                                 useMultipart="false"
                                                 change="onUploadFileChanged"
                                                 multiple="true"
                                                 uploadComplete="onComplete"
-                                                class="uploader"
                                                 typeMissmatch="handleTypeMissmatch"
                                                 iconOnly="true"
                                                 icon="sap-icon://add"

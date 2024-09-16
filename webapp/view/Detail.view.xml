@@ -209,14 +209,14 @@
         <footer>
             <m:OverflowToolbar>
                 <m:ToolbarSpacer />
-                <m:Button
+                <!-- <m:Button
                     type="{i18n>Accept}"
                     text="Save"
-                />
-                <m:Button
+                /> -->
+                <!-- <m:Button
                     type="{i18n>Reject}"
                     text="Cancel"
-                />
+                /> -->
             </m:OverflowToolbar>
         </footer>
     </ObjectPageLayout>
