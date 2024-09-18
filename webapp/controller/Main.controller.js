@@ -15,6 +15,10 @@ sap.ui.define([
 			this.oRouter = this.getOwnerComponent().getRouter();
 			this.oRouter.getRoute("Main").attachPatternMatched(this._onMainPageNavigation, this);
 		},
+		onExit: function () {
+			this.oRouter.getRoute("Main").detachPatternMatched(this._onMainPageNavigation, this);
+			
+		},
 		onBeforeExport: function (oEvent) {
 			var mExcelSettings = oEvent.getParameter("exportSettings");
 

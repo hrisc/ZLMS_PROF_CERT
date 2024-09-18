@@ -16,6 +16,10 @@ sap.ui.define([
 			this.oRouter.getRoute("Detail").attachPatternMatched(this._onDetailPageNavigation, this);
 
 		},
+		onExit: function () {
+			this.oRouter.getRoute("Detail").detachPatternMatched(this._onDetailPageNavigation, this);
+			
+		},
 		_setDetailView: function () {
 			return new JSONModel({
 				busy: false
